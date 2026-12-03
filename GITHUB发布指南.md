@@ -2,9 +2,9 @@
 
 本目录是可上传的独立项目。仓库名建议为 `type-text-helper`，简介可填写：
 
-> Windows 桌面逐字输入助手：全文输入、暂停续写、中文与多行模式，适用于网页表单和富文本编辑器。
+> Windows 模拟打字/自动打字工具：全文输入、暂停续写、多行模式。附“破解智慧树知到作业不能粘贴”相关问题说明；通用键盘模拟，平台兼容性待验证。
 
-可选 Topics：`windows`、`python`、`tkinter`、`typing`、`desktop-app`、`text-input`。
+可选 Topics：`auto-typing`、`typing-simulator`、`simulate-typing`、`keyboard-simulation`、`text-input`、`web-forms`、`rich-text-editor`、`zhihuishu`、`zhidao`、`windows`、`python`、`tkinter`、`desktop-app`。
 
 当前仍是 0.2.0 测试版。项目包含源码、MIT 许可证、使用说明、问题模板和发布工作流。发布前请在 Actions 确认实际检查结果。
 
