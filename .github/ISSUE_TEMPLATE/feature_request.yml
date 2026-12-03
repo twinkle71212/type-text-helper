@@ -1,0 +1,18 @@
+name: 功能建议
+description: 描述你想解决的输入问题
+title: "[Feature] "
+body:
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 想在哪种场景使用？
+      description: 描述目标应用、目前的操作和遇到的困难。
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 希望怎样改进？
+      description: 可以补充预期操作；请不要附上私人文稿。
+    validations:
+      required: true

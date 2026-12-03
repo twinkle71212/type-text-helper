@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>逐字输入助手 · 本地网页测试</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 36px auto; padding: 0 24px; max-width: 900px; color: #202c35;
+    background: #f5f7f8; font: 16px/1.7 system-ui, sans-serif; }
+  h1 { font-size: 27px; margin-bottom: 8px; }
+  h2 { font-size: 19px; margin: 0 0 8px; }
+  section { background: white; padding: 22px; margin: 20px 0; border: 1px solid #d5dde0; border-radius: 8px; }
+  input, textarea, [contenteditable] { width: 100%; padding: 12px; background: #fff;
+    border: 1px solid #9aaeb8; border-radius: 4px; font: inherit; color: inherit; }
+  textarea, [contenteditable] { min-height: 160px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  :focus { outline: 3px solid #78b2d5; outline-offset: 2px; }
+  small { color: #53656f; }
+  code { background: #e5edf1; padding: 2px 6px; }
+</style>
+<h1>逐字输入助手 · 本地网页测试</h1>
+<p>本页不联网、不上传、不保存输入内容。打开助手，放入自己的短测试文字，点击下方测试区，再按 <code>Ctrl+Alt+J</code>。按 <code>Esc</code> 暂停。</p>
+<p>请确认文本中间与末尾都完整。测试通过只能说明这些标准控件兼容，不能代表所有网站兼容。</p>
+<section>
+  <h2><label for="single">① 单行网页表单</label></h2>
+  <p>助手选择“单行表单／聊天”。文本中的换行应变为空格。</p>
+  <input id="single" type="text" autocomplete="off" aria-describedby="single-count">
+  <small id="single-count">已接收 0 个字符</small>
+</section>
+<section>
+  <h2><label for="multi">② 多行网页输入框（textarea）</label></h2>
+  <p>助手选择“多行表单／富文本”。测试中文、英文、标点和段落换行。</p>
+  <textarea id="multi" aria-describedby="multi-count"></textarea>
+  <small id="multi-count">已接收 0 个字符</small>
+</section>
+<section>
+  <h2 id="rich-label">③ 富文本编辑区（contenteditable）</h2>
+  <p>助手选择“多行表单／富文本”。Shift+Enter 通常插入软换行；工具仅输入文字，不复制原文格式。</p>
+  <div id="rich" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="rich-label" aria-describedby="rich-count"></div>
+  <small id="rich-count">已接收 0 个字符</small>
+</section>
+<script>
+  for (const id of ['single', 'multi', 'rich']) {
+    const field = document.getElementById(id);
+    field.addEventListener('input', () => {
+      const value = id === 'rich' ? field.innerText : field.value;
+      document.getElementById(id + '-count').textContent = '已接收 ' + Array.from(value).length + ' 个字符';
+    });
+  }
+</script>
+</html>

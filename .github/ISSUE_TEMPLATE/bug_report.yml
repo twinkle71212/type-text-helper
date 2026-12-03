@@ -1,0 +1,46 @@
+name: 问题或兼容性反馈
+description: 无法启动、漏字、暂停续写或某个编辑器无法输入
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: 请使用虚构的短文本复现；截图请遮住姓名、账号和文稿，不要附带完整作业或带登录参数的网址。
+  - type: input
+    id: version
+    attributes:
+      label: 程序版本
+      placeholder: "例如 0.2.0，使用便携版还是源码运行"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 系统和目标应用
+      placeholder: "例如 Windows 11 x64，Edge；只填写网站域名或编辑器名称"
+    validations:
+      required: true
+  - type: dropdown
+    id: self_test
+    attributes:
+      label: 本机自检结果
+      options:
+        - 通过
+        - 未通过
+        - 尚未测试
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: 输入场景
+      options:
+        - 单行表单／聊天
+        - 多行表单／富文本
+        - 与场景无关（例如无法启动）
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤、预期结果和实际结果
+      description: 请写明是否出现光标、底部提示、开始或暂停的操作，以及是否漏字。
+    validations:
+      required: true
