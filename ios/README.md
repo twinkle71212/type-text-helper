@@ -1,6 +1,6 @@
 # iPhone 自定义键盘原型
 
-这是独立的 SwiftUI App + UIKit Keyboard Extension 原型，面向 iOS 16+。不是已上架 App，也不是可直接安装的 IPA。尚未完成 iPhone 真机测试，不承诺智慧树、知到或其他 App 接收输入。
+这是独立的 SwiftUI App + UIKit Keyboard Extension 原型，面向 iOS 16+。不是已上架 App。云端可构建模拟器包和未签名 IPA；IPA 必须经个人签名后才能尝试安装。尚未完成 iPhone 真机测试，不承诺智慧树、知到或其他 App 接收输入。
 
 ## 预期使用流程
 
@@ -24,13 +24,15 @@ xcodegen generate
 open TypeTextHelper.xcodeproj
 ```
 
-GitHub 的 `iPhone keyboard prototype checks` 工作流会在云端 Mac 检查逻辑与模拟器编译。生成的 ZIP **只供模拟器使用，不能装到 iPhone**。
+GitHub 的 `iPhone keyboard prototype checks` 工作流会在云端 Mac 检查逻辑、模拟器编译和 iPhone arm64 编译。模拟器 ZIP **不能装到 iPhone**；`TypeTextHelper-iPhone-unsigned.ipa` 是未签名的真机架构程序，必须先完成个人签名。
 
 ## 真机安装的下一步
 
 必须为主 App 和键盘扩展选择自己的签名 Team，设置自己的唯一 Bundle Identifier，并完成设备签名或分发配置。使用 Xcode 在自己的设备上测试，可以从免费的 Apple Account / Personal Team 路径开始，具体能力与有效期以 Apple 当时规则为准；TestFlight 和 App Store 分发需要相应开发者计划与审核。
 
-只有 Windows、没有 Mac 和开发者分发条件时，本工程暂时不能变成可直接点开安装的 iPhone App。没有配置签名，不生成“可安装 IPA”，也不把网页桌面快捷方式当作跨 App 自动输入功能。
+只有 Windows 时，可参考 [AltStore Classic 官方 Windows 安装说明](https://faq.altstore.io/altstore-classic/how-to-install-altstore-windows)，由使用者以自己的 Apple Account 完成个人签名，尝试安装未签名 IPA。这不要求购买 Mac，但涉及电脑连接手机、安装辅助软件、登录苹果账号、信任签名和手动开启开发者模式。以上账号与系统操作均需使用者本人完成，不能将 Apple 密码、验证码或证书发到聊天里。
+
+AltStore 文档说明普通账号安装的 App 会在 7 天后到期，需要刷新签名；还存在安装数量限制，详见 [官方使用说明](https://faq.altstore.io/altstore-classic/your-altstore)。本项目未完成这一安装链路和第三方键盘的真机验证，因此不承诺个人签名后一定可用。没有完成签名的 IPA 不能直接点击安装。
 
 ## 平台限制与参考
 

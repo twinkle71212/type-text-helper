@@ -30,3 +30,16 @@ jobs:
           name: iOS-simulator-only-not-installable-on-iPhone
           path: ios/iOS-simulator-only-not-installable-on-iPhone.zip
           if-no-files-found: error
+      - name: Compile unsigned iPhone app and keyboard
+        run: xcodebuild -project ios/TypeTextHelper.xcodeproj -scheme TypeTextHelper -sdk iphoneos -destination 'generic/platform=iOS' -configuration Debug -derivedDataPath ios/device-build CODE_SIGNING_ALLOWED=NO ARCHS=arm64 build
+      - name: Package unsigned IPA requiring personal signing
+        run: |
+          mkdir -p ios/package/Payload
+          cp -R ios/device-build/Build/Products/Debug-iphoneos/TypeTextHelper.app ios/package/Payload/
+          cd ios/package
+          zip -qry TypeTextHelper-iPhone-unsigned.ipa Payload
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: iPhone-unsigned-requires-personal-signing
+          path: ios/package/TypeTextHelper-iPhone-unsigned.ipa
+          if-no-files-found: error

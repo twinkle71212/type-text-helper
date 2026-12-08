@@ -5,3 +5,6 @@ Generated/
 *.xcworkspace/
 *.zip
 .swiftpm/
+device-build/
+package/
+*.ipa
