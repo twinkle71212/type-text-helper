@@ -1,0 +1,32 @@
+name: iPhone keyboard prototype checks
+on:
+  push:
+    branches: [feature/ios-keyboard]
+    paths: ['ios/**', '.github/workflows/ios.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  simulator-build:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Test Unicode and resume logic
+        run: swift test --package-path ios
+      - name: Generate Xcode project
+        run: |
+          command -v xcodegen || brew install xcodegen
+          cd ios
+          xcodegen generate
+      - name: Compile app and keyboard for simulator only
+        run: xcodebuild -project ios/TypeTextHelper.xcodeproj -scheme TypeTextHelper -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -configuration Debug -derivedDataPath ios/build CODE_SIGNING_ALLOWED=NO build
+      - name: Package simulator build
+        run: ditto -c -k --sequesterRsrc --keepParent ios/build/Build/Products/Debug-iphonesimulator/TypeTextHelper.app ios/iOS-simulator-only-not-installable-on-iPhone.zip
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: iOS-simulator-only-not-installable-on-iPhone
+          path: ios/iOS-simulator-only-not-installable-on-iPhone.zip
+          if-no-files-found: error

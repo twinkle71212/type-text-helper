@@ -1,0 +1,7 @@
+.build/
+build/
+Generated/
+*.xcodeproj/
+*.xcworkspace/
+*.zip
+.swiftpm/

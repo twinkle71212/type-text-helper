@@ -1,0 +1,52 @@
+name: TypeTextHelper
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: '16.0'
+settings:
+  base:
+    SWIFT_VERSION: '5.9'
+    MARKETING_VERSION: '0.1.0'
+    CURRENT_PROJECT_VERSION: 1
+    TARGETED_DEVICE_FAMILY: '1,2'
+targets:
+  TypeTextHelper:
+    type: application
+    platform: iOS
+    sources: [App]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.TypeTextHelper
+    info:
+      path: Generated/App-Info.plist
+      properties:
+        CFBundleDisplayName: 逐字输入
+        UILaunchScreen: {}
+    dependencies:
+      - target: TypingKeyboard
+        embed: true
+  TypingKeyboard:
+    type: app-extension
+    platform: iOS
+    sources: [Keyboard, Core]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.TypeTextHelper.Keyboard
+        APPLICATION_EXTENSION_API_ONLY: YES
+    info:
+      path: Generated/Keyboard-Info.plist
+      properties:
+        CFBundleDisplayName: 逐字输入
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.keyboard-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).KeyboardViewController
+          NSExtensionAttributes:
+            IsASCIICapable: false
+            PrefersRightToLeft: false
+            PrimaryLanguage: zh-Hans
+            RequestsOpenAccess: true
+schemes:
+  TypeTextHelper:
+    build:
+      targets:
+        TypeTextHelper: all
